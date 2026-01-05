@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPARKFIRE｜Corporate LP</title>
+  <meta name="description" content="グラデーションを活かしたライブ感あるコーポレートLP（クローン風）。" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111111;
+      --muted:#5a5a5a;
+      --line:rgba(0,0,0,.08);
+
+      /* Gradient (warm like screenshot) */
+      --g1:#ff3b3b;
+      --g2:#ff7a3d;
+      --g3:#ffd34a;
+
+      --radius:18px;
+      --max:1180px;
+
+      /* scroll-driven accent */
+      --scroll: 0;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo", sans-serif;
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{ color:inherit; text-decoration:none; }
+    .container{ max-width:var(--max); margin:0 auto; padding:0 28px; }
+
+    /* ======= Gradient stage (hero + some sections) ======= */
+    .gradient-stage{
+      position:relative;
+      overflow:hidden;
+      color:#fff;
+      background:
+        linear-gradient(110deg,
+          var(--g1) 0%,
+          var(--g2) 45%,
+          var(--g3) 100%);
+    }
+
+    /* Live feel: subtle moving light */
+    .gradient-stage::before{
+      content:"";
+      position:absolute;
+      inset:-140px -140px -140px -140px;
+      background:
+        radial-gradient(700px 350px at calc(20% + (var(--scroll) * 30%)) 30%, rgba(255,255,255,.28), transparent 60%),
+        radial-gradient(620px 360px at calc(70% - (var(--scroll) * 25%)) 45%, rgba(255,255,255,.18), transparent 62%),
+        radial-gradient(520px 300px at 45% calc(75% + (var(--scroll) * 10%)), rgba(255,255,255,.10), transparent 65%);
+      filter: blur(0px);
+      opacity:.85;
+      pointer-events:none;
+      transition: opacity .2s ease;
+    }
+
+    /* wave separator */
+    .wave{
+      position:absolute;
+      left:0; right:0;
+      bottom:-1px;
+      height:120px;
+      pointer-events:none;
+    }
+    .wave svg{ width:100%; height:100%; display:block; }
+
+    /* ======= Header ======= */
+    header{
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:50;
+      transition: background .25s ease, box-shadow .25s ease, color .25s ease;
+      background: rgba(255,255,255,0);
+      color:#fff;
+    }
+    header.scrolled{
+      background: rgba(255,255,255,.92);
+      color:#111;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner{
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .brand{
+      font-weight:900;
+      letter-spacing:.5px;
+      font-size:28px;
+      line-height:1;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .mark{
+      width:14px; height:14px; border-radius:50%;
+      background:#fff;
+      opacity:.9;
+    }
+    header.scrolled .mark{ background: linear-gradient(135deg, var(--g1), var(--g3)); }
+
+    nav{
+      display:flex;
+      gap:22px;
+      font-weight:700;
+      font-size:14px;
+      white-space:nowrap;
+    }
+    nav a{ opacity:.92; }
+    nav a:hover{ opacity:1; text-decoration: underline; text-underline-offset: 6px; }
+
+    .menuBtn{
+      display:none;
+      border:1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.08);
+      color:inherit;
+      border-radius: 12px;
+      padding:10px 12px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    header.scrolled .menuBtn{
+      border:1px solid var(--line);
+      background:#fff;
+    }
+
+    .drawer{
+      display:none;
+      padding: 12px 28px 18px;
+      border-top:1px solid rgba(255,255,255,.25);
+    }
+    header.scrolled .drawer{
+      border-top:1px solid var(--line);
+    }
+    .drawer a{
+      display:block;
+      padding:12px 6px;
+      font-weight:800;
+      opacity:.9;
+    }
+
+    /* ======= Hero ======= */
+    .hero{
+      min-height: 92vh;
+      padding-top: 110px; /* header offset */
+      display:flex;
+      align-items:flex-end;
+    }
+    .hero-grid{
+      width:100%;
+      padding: 70px 0 90px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 36px;
+      align-items:end;
+    }
+
+    .kicker{
+      font-size:22px;
+      font-weight:800;
+      opacity:.95;
+      margin:0 0 22px;
+    }
+
+    .h1{
+      margin:0;
+      font-size:72px;
+      line-height:1.12;
+      letter-spacing:-1.2px;
+      font-weight:900;
+    }
+    .h1 .break{ display:block; margin-top: 18px; }
+
+    .hero-right{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:flex-end;
+      justify-content:flex-end;
+    }
+
+    .mission-cta{
+      display:inline-flex;
+      align-items:center;
+      gap:18px;
+      font-weight:900;
+      font-size:34px;
+      letter-spacing:.3px;
+      opacity:.92;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .mission-cta:hover{ transform: translateX(2px); opacity:1; }
+    .arrow{
+      width:54px; height:54px;
+      border-radius: 999px;
+      border:2px solid rgba(255,255,255,.65);
+      display:grid;
+      place-items:center;
+      font-size:26px;
+      line-height:1;
+    }
+
+    /* ======= Story gradient section ======= */
+    .story{
+      position:relative;
+      padding: 90px 0 130px;
+    }
+    .story p{
+      font-size:30px;
+      line-height:1.85;
+      font-weight:900;
+      letter-spacing:-.2px;
+      margin:0;
+      max-width: 1080px;
+    }
+
+    /* ======= White sections ======= */
+    section.white{
+      background:#fff;
+      color:#111;
+      padding: 110px 0;
+    }
+    .section-title{
+      text-align:center;
+      font-size:56px;
+      letter-spacing:.8px;
+      margin:0 0 70px;
+      font-weight:900;
+      color:#222;
+    }
+
+    /* ======= Products layout ======= */
+    .product{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 60px;
+      align-items:center;
+      padding: 90px 0;
+      border-top: 1px solid var(--line);
+    }
+    .product:first-of-type{ border-top:none; padding-top: 20px; }
+
+    .product.reverse{
+      grid-template-columns: .95fr 1.05fr;
+    }
+    .product.reverse .copy{ order:2; }
+    .product.reverse .visual{ order:1; }
+
+    .label{
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:.2px;
+      margin:0 0 14px;
+      color:#222;
+    }
+    .brandline{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin:0 0 18px;
+    }
+    .brandline .amp{
+      width:44px; height:44px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--g1), var(--g3));
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:1000;
+      font-size:22px;
+    }
+    .brandline h3{
+      margin:0;
+      font-size:46px;
+      font-weight:1000;
+      letter-spacing:-.6px;
+    }
+
+    .desc{
+      margin:0;
+      color:#333;
+      font-size:18px;
+      line-height:1.95;
+      max-width: 46ch;
+    }
+
+    .btnRow{
+      display:flex;
+      gap:14px;
+      margin-top: 34px;
+      flex-wrap:wrap;
+    }
+
+    .cta{
+      border:none;
+      color:#fff;
+      font-weight:900;
+      font-size:16px;
+      padding: 16px 26px;
+      border-radius: 14px;
+      cursor:pointer;
+      background: linear-gradient(110deg, var(--g1), var(--g3));
+      box-shadow: 0 18px 40px rgba(255,90,60,.22);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .cta:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+
+    .store{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border:1px solid #ddd;
+      background:#000;
+      color:#fff;
+      font-weight:900;
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+    .store.gray{
+      background:#111;
+    }
+
+    /* ======= Visual mockups (original, not copied) ======= */
+    .visual{
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height: 360px;
+    }
+    .glow{
+      position:absolute;
+      inset:-40px -50px -40px -50px;
+      background: radial-gradient(closest-side at 60% 45%, rgba(255,70,70,.30), transparent 60%),
+                  radial-gradient(closest-side at 40% 55%, rgba(255,210,80,.25), transparent 60%);
+      filter: blur(10px);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .browser{
+      width: 520px;
+      max-width: 92%;
+      border-radius: 14px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.12);
+      box-shadow: 0 26px 60px rgba(0,0,0,.14);
+      overflow:hidden;
+      position:relative;
+    }
+    .browser-top{
+      height:34px;
+      background: #f2f2f2;
+      display:flex;
+      align-items:center;
+      padding:0 12px;
+      gap:8px;
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .dot{ width:10px; height:10px; border-radius:50%; background:#d7d7d7; }
+    .dot.r{ background:#ff5f57; }
+    .dot.y{ background:#febc2e; }
+    .dot.g{ background:#28c840; }
+    .browser-body{
+      padding: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      background:
+        radial-gradient(240px 120px at 40% 20%, rgba(255,120,90,.12), transparent 60%),
+        #fff;
+    }
+    .tile{
+      height: 84px;
+      border-radius: 12px;
+      border:1px solid rgba(0,0,0,.08);
+      background:
+        linear-gradient(135deg, rgba(255,70,70,.10), rgba(255,210,80,.10));
+    }
+    .tile:nth-child(2){ background: linear-gradient(135deg, rgba(0,0,0,.05), rgba(0,0,0,.02)); }
+    .tile:nth-child(3){ background: linear-gradient(135deg, rgba(255,160,80,.12), rgba(255,60,60,.10)); }
+
+    .phone{
+      width: 220px;
+      border-radius: 34px;
+      border: 10px solid #fff;
+      background:#fff;
+      box-shadow: 0 26px 60px rgba(0,0,0,.18);
+      position:absolute;
+      right: 4%;
+      bottom: -18px;
+      overflow:hidden;
+    }
+    .phone .screen{
+      height: 340px;
+      background:
+        linear-gradient(180deg, rgba(255,70,70,.18), rgba(255,210,80,.18)),
+        #fff;
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .pill{
+      height: 18px;
+      width: 120px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.08);
+      margin: 2px auto 6px;
+    }
+    .card{
+      flex:1;
+      border-radius: 16px;
+      border:1px solid rgba(0,0,0,.08);
+      background: #fff;
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .line{
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.08);
+    }
+    .line.w60{ width:60%; }
+    .line.w80{ width:80%; }
+    .line.w40{ width:40%; }
+
+    /* ======= News ======= */
+    .news-wrap{
+      max-width: 860px;
+      margin: 0 auto;
+      display:flex;
+      flex-direction:column;
+      gap: 40px;
+    }
+    .news-item{
+      display:grid;
+      grid-template-columns: 140px 1fr;
+      gap: 26px;
+      align-items:center;
+    }
+    .news-logo{
+      width:140px; height:140px;
+      border:1px solid rgba(0,0,0,.12);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      letter-spacing:.8px;
+      color:#222;
+      background:#fff;
+    }
+    .news-meta{
+      font-size:14px;
+      color:#555;
+      margin:0 0 10px;
+    }
+    .news-title{
+      margin:0;
+      font-size:22px;
+      font-weight:900;
+      line-height:1.5;
+      color:#111;
+    }
+    .moreBtn{
+      width: 220px;
+      margin-top: 18px;
+    }
+
+    /* ======= Footer gradient like screenshot ======= */
+    footer{
+      position:relative;
+      color:#fff;
+      padding: 70px 0 110px;
+    }
+    footer .links{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 18px 28px;
+      font-weight:900;
+      opacity:.92;
+      justify-content:center;
+      text-align:center;
+    }
+    footer .social{
+      display:flex;
+      justify-content:center;
+      gap: 22px;
+      margin: 46px 0 22px;
+      font-weight:1000;
+      font-size:36px;
+      opacity:.92;
+    }
+    footer .copy{
+      text-align:center;
+      opacity:.9;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+
+    /* ======= Back-to-top ======= */
+    .toTop{
+      position:fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border:none;
+      cursor:pointer;
+      background: rgba(0,0,0,.55);
+      color:#fff;
+      font-size:22px;
+      display:grid;
+      place-items:center;
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity .2s ease, transform .2s ease;
+      z-index:60;
+    }
+    .toTop.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* ======= Responsive ======= */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; padding: 46px 0 80px; }
+      .hero-right{ align-items:flex-start; }
+      .h1{ font-size: 54px; }
+      .kicker{ font-size:18px; }
+      .mission-cta{ font-size:26px; }
+      nav{ display:none; }
+      .menuBtn{ display:inline-flex; }
+      .drawer.open{ display:block; }
+
+      section.white{ padding: 80px 0; }
+      .section-title{ font-size:44px; margin-bottom: 46px; }
+
+      .product{ grid-template-columns: 1fr; gap: 28px; padding: 70px 0; }
+      .product.reverse{ grid-template-columns: 1fr; }
+      .product.reverse .copy, .product.reverse .visual{ order:unset; }
+
+      .brandline h3{ font-size:38px; }
+      .news-item{ grid-template-columns: 1fr; }
+      .news-logo{ width:120px; height:120px; }
+      .phone{ right: 6%; }
+    }
+
+    @media (max-width: 520px){
+      .container{ padding:0 18px; }
+      .h1{ font-size:44px; }
+      .story p{ font-size:22px; }
+      .mission-cta .arrow{ width:46px; height:46px; }
+      .phone{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="mark" aria-hidden="true"></span>
+        <span>SPARKFIRE</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <a href="#about">会社概要</a>
+        <a href="#products">事業内容</a>
+        <a href="#mission">ミッション</a>
+        <a href="#team">経営体制</a>
+        <a href="#news">ニュース</a>
+        <a href="#careers">採用情報</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+
+      <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="drawer">メニュー</button>
+    </div>
+
+    <div class="drawer" id="drawer">
+      <a href="#about">会社概要</a>
+      <a href="#products">事業内容</a>
+      <a href="#mission">ミッション</a>
+      <a href="#team">経営体制</a>
+      <a href="#news">ニュース</a>
+      <a href="#careers">採用情報</a>
+      <a href="#contact">お問い合わせ</a>
+    </div>
+  </header>
+
+  <!-- HERO (full gradient) -->
+  <main id="top" class="gradient-stage hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="kicker">Creating a spectrum of possibilities through funding.</p>
+
+        <h1 class="h1">
+          一人でも多く一円でも多く、<span class="break">想いとお金がめぐる</span>
+          <span class="break">世界をつくる。</span>
+        </h1>
+      </div>
+
+      <div class="hero-right">
+        <a class="mission-cta" href="#mission">
+          OUR MISSION
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="rgba(255,255,255,.22)" d="M0,96 C240,120 360,36 720,72 C1080,108 1200,84 1440,54 L1440,120 L0,120 Z"></path>
+        <path fill="rgba(255,255,255,.40)" d="M0,106 C260,86 420,56 720,82 C1020,108 1180,110 1440,84 L1440,120 L0,120 Z"></path>
+        <path fill="#ffffff" d="M0,114 C280,106 450,92 720,98 C990,104 1180,120 1440,108 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </main>
+
+  <!-- STORY (gradient with paragraph, like screenshot) -->
+  <section class="gradient-stage story" id="about">
+    <div class="container">
+      <p>
+        私たちは、インターネットの可能性を信じ、
+        誰もが声をあげられるプロダクトを創り続けます。
+        どんなに小さな声であろうと、自由に表現や発信ができるように。
+        どんな立場の人であろうと、等しく資金にアクセスできるように。
+        テクノロジーを駆使して、共感や仲間、お金集めを支える新たなインフラになっていく。
+        そこから生まれる多様な経済圏を、社会にめぐらせていきます。
+      </p>
+
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="rgba(255,255,255,.22)" d="M0,80 C240,30 420,120 720,70 C1020,20 1180,110 1440,60 L1440,120 L0,120 Z"></path>
+          <path fill="rgba(255,255,255,.40)" d="M0,98 C280,66 470,88 720,82 C970,76 1180,120 1440,96 L1440,120 L0,120 Z"></path>
+          <path fill="#ffffff" d="M0,112 C260,104 450,96 720,102 C990,108 1180,120 1440,110 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS (white section) -->
+  <section class="white" id="products">
+    <div class="container">
+      <h2 class="section-title">PRODUCTS</h2>
+
+      <!-- Product 1 -->
+      <div class="product">
+        <div class="copy">
+          <p class="label">国内最大級のクラウドファンディング</p>
+
+          <div class="brandline">
+            <div class="amp">&amp;</div>
+            <h3>SPARKFIRE</h3>
+          </div>
+
+          <p class="desc">
+            誰でも初期費用なしでカンタンに資金調達に挑戦できるプロジェクト型支援プラットフォーム。
+            企画の見せ方から実行まで、必要な要素を一気通貫でサポートします。
+          </p>
+
+          <div class="btnRow">
+            <button class="cta" type="button">公式サイトへ</button>
+            <a class="store" href="#" onclick="event.preventDefault()">App Store</a>
+            <a class="store gray" href="#" onclick="event.preventDefault()">Google Play</a>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="glow" aria-hidden="true"></div>
+
+          <div class="browser" aria-label="Mock Browser">
+            <div class="browser-top">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            </div>
+            <div class="browser-body">
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            </div>
+          </div>
+
+          <div class="phone" aria-label="Mock Phone">
+            <div class="screen">
+              <div class="pill"></div>
+              <div class="card">
+                <div class="line w80"></div>
+                <div class="line w60"></div>
+                <div class="line w40"></div>
+                <div class="line w80"></div>
+                <div class="line w60"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product reverse">
+        <div class="copy">
+          <p class="label">継続課金型コミュニティプラットフォーム</p>
+
+          <div class="brandline">
+            <div class="amp">&amp;</div>
+            <h3>SPARK community</h3>
+          </div>
+
+          <p class="desc">
+            クリエイターが創造したい世界や作品に共感する支援者を集められるコミュニティ。
+            継続的な支援の仕組みで、活動を長期的にサポートします。
+          </p>
+
+          <div class="btnRow">
+            <button class="cta" type="button">公式サイトへ</button>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="browser" aria-label="Mock Browser">
+            <div class="browser-top">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            </div>
+            <div class="browser-body">
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product">
+        <div class="copy">
+          <p class="label">クリエイターの「つくりたい！」を実現</p>
+
+          <div class="brandline">
+            <div class="amp">&amp;</div>
+            <h3>SPARK Creation</h3>
+          </div>
+
+          <p class="desc">
+            デザインやアイデアをもとに商品化を目指す支援モデル。
+            企画から販売管理までをサポートし、個人では難しい挑戦を形にします。
+          </p>
+
+          <div class="btnRow">
+            <button class="cta" type="button">公式サイトへ</button>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="browser" aria-label="Mock Browser">
+            <div class="browser-top">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            </div>
+            <div class="browser-body">
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MISSION (keep it energetic but readable) -->
+  <section class="gradient-stage" id="mission" style="padding:110px 0 130px; position:relative;">
+    <div class="container">
+      <div style="max-width:980px;">
+        <div style="font-weight:1000; font-size:18px; opacity:.92; letter-spacing:.4px;">MISSION</div>
+        <h2 style="margin:18px 0 18px; font-size:58px; line-height:1.18; font-weight:1000; letter-spacing:-.8px;">
+          挑戦が、見つかり、共感され、支えられる社会へ。
+        </h2>
+        <p style="margin:0; font-size:20px; line-height:1.95; font-weight:800; opacity:.95;">
+          個人・チーム・地域の「やりたい」を、資金と仲間が自然にめぐる仕組みで後押しします。
+          表現の自由と、資金アクセスの公平性を、プロダクトとして実装していきます。
+        </p>
+      </div>
+    </div>
+
+    <div class="wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="rgba(255,255,255,.22)" d="M0,84 C240,120 380,40 720,78 C1060,116 1200,86 1440,56 L1440,120 L0,120 Z"></path>
+        <path fill="rgba(255,255,255,.40)" d="M0,100 C260,80 450,66 720,84 C990,102 1180,120 1440,94 L1440,120 L0,120 Z"></path>
+        <path fill="#ffffff" d="M0,112 C260,104 450,96 720,104 C990,112 1180,120 1440,110 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="white" id="team">
+    <div class="container">
+      <h2 class="section-title">TEAM</h2>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;">
+        <div style="border:1px solid var(--line); border-radius:18px; padding:22px;">
+          <div style="font-weight:1000; font-size:18px;">CEO</div>
+          <p style="margin:10px 0 0; color:#444; line-height:1.9;">経営方針・プロダクトの方向性を統括。</p>
+        </div>
+        <div style="border:1px solid var(--line); border-radius:18px; padding:22px;">
+          <div style="font-weight:1000; font-size:18px;">COO</div>
+          <p style="margin:10px 0 0; color:#444; line-height:1.9;">事業・運用・パートナー連携を推進。</p>
+        </div>
+        <div style="border:1px solid var(--line); border-radius:18px; padding:22px;">
+          <div style="font-weight:1000; font-size:18px;">CTO</div>
+          <p style="margin:10px 0 0; color:#444; line-height:1.9;">体験品質と開発基盤の最適化を担当。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS (big whitespace like screenshot) -->
+  <section class="white" id="news" style="padding:110px 0 140px;">
+    <div class="container">
+      <h2 class="section-title">NEWS</h2>
+
+      <div class="news-wrap">
+        <div class="news-item">
+          <div class="news-logo">SPARK<br>FIRE</div>
+          <div>
+            <p class="news-meta">2026年01月01日　｜　お知らせ</p>
+            <h3 class="news-title">2026年 年頭所感（サンプル）</h3>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-logo">SPARK<br>FIRE</div>
+          <div>
+            <p class="news-meta">2025年12月18日　｜　プレスリリース</p>
+            <h3 class="news-title">SPARKFIRE、「Funding Award 2025」受賞者を発表（サンプル）</h3>
+          </div>
+        </div>
+
+        <button class="cta moreBtn" type="button">もっと見る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS + CONTACT -->
+  <section class="white" id="careers" style="padding-top:0;">
+    <div class="container" style="padding-top:90px;">
+      <h2 class="section-title">CAREERS</h2>
+
+      <div style="border:1px solid var(--line); border-radius:18px; padding:26px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+        <div style="max-width: 62ch;">
+          <div style="font-weight:1000; font-size:22px;">一緒に、資金がめぐる未来をつくる。</div>
+          <p style="margin:10px 0 0; color:#444; line-height:1.9;">職種一覧・働き方・カルチャーはここに導線を置くと“コーポレートLP感”が完成します。</p>
+        </div>
+        <button class="cta" type="button">募集一覧へ</button>
+      </div>
+
+      <div id="contact" style="margin-top:60px;">
+        <h2 class="section-title" style="margin-bottom:40px;">CONTACT</h2>
+
+        <form onsubmit="event.preventDefault(); alert('送信（デモ）');"
+              style="border:1px solid var(--line); border-radius:18px; padding:26px; display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div>
+            <label style="display:block; font-weight:900; font-size:13px; color:#444; margin-bottom:8px;">お名前</label>
+            <input required style="width:100%; padding:14px 14px; border-radius:14px; border:1px solid rgba(0,0,0,.14);" />
+          </div>
+          <div>
+            <label style="display:block; font-weight:900; font-size:13px; color:#444; margin-bottom:8px;">メール</label>
+            <input type="email" required style="width:100%; padding:14px 14px; border-radius:14px; border:1px solid rgba(0,0,0,.14);" />
+          </div>
+          <div style="grid-column:1/-1;">
+            <label style="display:block; font-weight:900; font-size:13px; color:#444; margin-bottom:8px;">内容</label>
+            <textarea required rows="5" style="width:100%; padding:14px 14px; border-radius:14px; border:1px solid rgba(0,0,0,.14); resize:vertical;"></textarea>
+          </div>
+          <div style="grid-column:1/-1;">
+            <button class="cta" type="submit">送信する</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER gradient -->
+  <footer class="gradient-stage">
+    <div class="wave" aria-hidden="true" style="top:-1px; bottom:auto; transform: rotate(180deg);">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="rgba(255,255,255,.22)" d="M0,84 C240,120 380,40 720,78 C1060,116 1200,86 1440,56 L1440,120 L0,120 Z"></path>
+        <path fill="rgba(255,255,255,.40)" d="M0,100 C260,80 450,66 720,84 C990,102 1180,120 1440,94 L1440,120 L0,120 Z"></path>
+        <path fill="#ffffff" d="M0,112 C260,104 450,96 720,104 C990,112 1180,120 1440,110 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+
+    <div class="container" style="padding-top: 70px;">
+      <div class="links">
+        <a href="#top">ホーム</a>
+        <a href="#about">会社概要</a>
+        <a href="#products">事業内容</a>
+        <a href="#mission">ミッション</a>
+        <a href="#team">経営体制</a>
+        <a href="#news">ニュース</a>
+        <a href="#careers">採用情報</a>
+        <a href="#contact">お問い合わせ</a>
+        <a href="#" onclick="event.preventDefault()">反社基本方針</a>
+        <a href="#" onclick="event.preventDefault()">プライバシーポリシー</a>
+        <a href="#" onclick="event.preventDefault()">セキュリティーポリシー</a>
+      </div>
+
+      <div class="social" aria-label="Social">
+        <span title="X">𝕏</span>
+        <span title="Facebook">f</span>
+        <span title="Instagram">◎</span>
+      </div>
+
+      <div class="copy">© 2026 SPARKFIRE, Inc.</div>
+    </div>
+  </footer>
+
+  <button class="toTop" id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // Mobile drawer
+    const menuBtn = document.getElementById("menuBtn");
+    const drawer = document.getElementById("drawer");
+    menuBtn.addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    drawer.addEventListener("click", (e) => {
+      if (e.target.closest("a")) {
+        drawer.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Header style + back-to-top + gradient "live" movement
+    const header = document.getElementById("siteHeader");
+    const toTop = document.getElementById("toTop");
+
+    function onScroll(){
+      const y = window.scrollY || 0;
+      header.classList.toggle("scrolled", y > 20);
+      toTop.classList.toggle("show", y > 600);
+
+      // Normalize scroll (0..1) for subtle gradient motion
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const t = Math.min(1, y / max);
+      document.documentElement.style.setProperty("--scroll", t.toFixed(4));
+    }
+    window.addEventListener("scroll", onScroll, { passive:true });
+    onScroll();
+
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  </script>
+</body>
+</html>
